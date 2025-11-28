@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <model name="sand_terrain" xmlns:gz="https://gazebosim.org/schema">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+
+    <link name="terrain_link">
+      <!-- Visual -->
+      <visual name="terrain_visual">
+        <geometry>
+          <heightmap>
+            <uri>model://sand_terrain/materials/textures/heightmap.png</uri>
+            <size>50 50 1</size>
+            <pos>0 0 0</pos>
+            <texture>
+              <diffuse>model://sand_terrain/materials/textures/sand_albedo.png</diffuse>
+              <normal>model://sand_terrain/materials/textures/sand_normal.png</normal>
+              <size>10</size>
+            </texture>
+            <blend>
+              <min_height>0</min_height>
+              <fade_dist>0</fade_dist>
+            </blend>
+            <use_terrain_paging>false</use_terrain_paging>
+            <sampling>1</sampling>
+          </heightmap>
+        </geometry>
+
+        <material>
+          <ambient>0.76 0.70 0.50 1.0</ambient>
+          <diffuse>0.76 0.70 0.50 1.0</diffuse>
+          <specular>0.05 0.05 0.05 1.0</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://sand_terrain/materials/textures/sand_albedo.png</albedo_map>
+              <normal_map>model://sand_terrain/materials/textures/sand_normal.png</normal_map>
+              <roughness_map>model://sand_terrain/materials/textures/sand_roughness.png</roughness_map>
+              <roughness>0.95</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+
+        <cast_shadows>true</cast_shadows>
+
+      </visual>
+
+      <!-- Collision with sand-specific properties -->
+      <collision name="terrain_collision">
+        <gz:plowing_terrain/>
+        <geometry>
+          <heightmap>
+            <uri>model://sand_terrain/materials/textures/heightmap.png</uri>
+            <size>50 50 1</size>
+            <pos>0 0 0</pos>
+            <sampling>1</sampling>
+          </heightmap>
+        </geometry>
+      </collision>
+    </link>
+      <plugin filename="libLinkTracksSystem.so"
+            name="gz::sim::systems::LinkTracksSystem">
+      <link_name_0>wheel_FL_link</link_name_0>
+      <link_name_1>wheel_FR_link</link_name_1>
+      <link_name_2>wheel_RL_link</link_name_2>
+      <link_name_3>wheel_RR_link</link_name_3>
+      <min_dist_thresh>0.03</min_dist_thresh>
+      <heightmap_size>50 50 1</heightmap_size>
+      <heightmap_position>0 0 0</heightmap_position>
+    </plugin>
+  </model>
+</sdf>

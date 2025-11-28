@@ -1,0 +1,47 @@
+material SandPebbles
+{
+  technique
+  {
+    pass
+    {
+      ambient 1.0 1.0 1.0 1.0
+      diffuse 1.0 1.0 1.0 1.0
+      specular 0.1 0.1 0.1 1.0
+      emissive 0.0 0.0 0.0 1.0
+      shading phong
+      texture_unit
+      {
+        // Relative to the location of the material script
+        texture ../textures/sand_pebbles.png
+        // Repeat the texture over the surface
+      }
+    }
+  }
+}
+
+material SandTrackDecal
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      depth_write off
+      depth_check on
+      depth_bias 1 1
+      scene_blend alpha_blend
+      cull_hardware none
+      cull_software none
+      ambient 1.0 1.0 1.0 1.0
+      diffuse 1.0 1.0 1.0 1.0
+      specular 0.0 0.0 0.0 1.0
+      emissive 0.0 0.0 0.0 1.0
+      texture_unit
+      {
+        texture ../textures/track_mask_simple.png
+        tex_address_mode clamp
+        colour_op modulate
+      }
+    }
+  }
+}

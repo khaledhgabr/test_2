@@ -1,0 +1,32 @@
+# Wheel slip parameters based on Bekker-Wong terramechanics
+# 
+# Bekker equation: σ = (kc/b + kφ)z^n
+# where:
+#   σ = normal stress
+#   kc = cohesive modulus (kN/m^(n+1))
+#   kφ = frictional modulus (kN/m^(n+2))
+#   b = smaller dimension of contact patch
+#   z = sinkage
+#   n = sinkage exponent (0.5-1.0 for sand)
+#
+# For dry sand:
+#   kc ≈ 0.5-5.0 kN/m^3
+#   kφ ≈ 800-2000 kN/m^4
+#   n ≈ 0.7-1.1
+#   φ (internal friction angle) ≈ 30-35°
+#
+# Slip compliance relates to shear deformation:
+#   lateral_slip = (1 - cos(slip_angle)) * compliance
+#   longitudinal_slip = (ω*r - v) / max(ω*r, v) * compliance
+
+wheel_slip:
+  # Lateral slip compliance (dimensionless)
+  # Higher = more side slip (sand allows ~15-25% slip laterally)
+  lateral_slip_compliance: 0.20
+  
+  # Longitudinal slip compliance (dimensionless)
+  # Higher = more wheel spin (sand allows ~10-20% slip longitudinally)
+  longitudinal_slip_compliance: 0.15
+  
+  # Slip ratio at which maximum traction occurs (~0.15-0.25 for sand)
+  optimal_slip_ratio: 0.18

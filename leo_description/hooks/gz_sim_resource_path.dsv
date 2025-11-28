@@ -1,0 +1,5 @@
+prepend-non-duplicate;GZ_SIM_RESOURCE_PATH;share
+prepend-non-duplicate;GZ_SIM_RESOURCE_PATH;share/leo_description
+prepend-non-duplicate;GZ_SIM_MODEL_PATH;share
+prepend-non-duplicate;GZ_SIM_MODEL_PATH;share/leo_description
+

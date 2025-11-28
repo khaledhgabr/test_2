@@ -1,0 +1,4 @@
+/usr/local/lib/gz-sim-8/plugins/libLinkTracksSystem.so
+/usr/local/lib/gz-gui-8/plugins/libLinkTracksGui.so
+/usr/local/include/LinkTracksSystem.hh
+/usr/local/include/LinkTracksGui.hh

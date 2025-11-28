@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="sand_terrain">
+    <static>true</static>
+    <link name="terrain_link">
+      
+      <!-- Visual with custom shader for wheel tracks -->
+      <visual name="terrain_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <cast_shadows>0</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>meshes/gale_crater_patch1.stl</uri>
+            <!-- <scale>0.1 0.1 0.1</scale> -->
+          </mesh>
+                  <!-- Sand-colored base material -->
+        <material>
+          <ambient>0.7 0.6 0.5 1</ambient>
+          <diffuse>0.7 0.6 0.5 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr>
+            <metal>
+              <roughness>0.9</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+        </geometry>
+      </visual>
+
+
+      <collision name='terrain_collision'>
+      <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes/gale_crater_patch1.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+
+    </link>
+    <!-- Mesh Tracks System Plugin -->
+    <plugin filename="libMeshTracksSystem.so"
+            name="gz::sim::systems::MeshTracksSystem">
+      <link_name_0>wheel_FL_link</link_name_0>
+      <link_name_1>wheel_FR_link</link_name_1>
+      <link_name_2>wheel_RL_link</link_name_2>
+      <link_name_3>wheel_RR_link</link_name_3>
+      <min_dist_thresh>0.03</min_dist_thresh>
+      <mesh_bounds_min>-25 -25 0</mesh_bounds_min>
+      <mesh_bounds_max>25 25 10</mesh_bounds_max>
+      <mesh_position>0 0 0</mesh_position>
+    </plugin>
+  </model>
+</sdf>

@@ -1,0 +1,44 @@
+// Sand ground material with wheel tracks support
+material SandGround
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.76 0.70 0.50 1.0
+      diffuse 0.76 0.70 0.50 1.0
+      specular 0.2 0.2 0.2 1.0
+      shading phong
+      texture_unit
+      {
+        // Base sand color texture (optional)
+        colour_op replace
+      }
+    }
+  }
+}
+
+// Material for wheel track visualization
+material WheelTracksOverlay
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      depth_write on
+      depth_check on
+      cull_hardware none
+      cull_software none
+
+      // Use dynamic wheel tracks texture
+      texture_unit wheelTracks
+      {
+        // This will be populated dynamically by the WheelTracksPlugin
+        texture white.png
+        tex_address_mode clamp
+        filtering linear linear linear
+      }
+    }
+  }
+}

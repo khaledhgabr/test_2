@@ -1,0 +1,81 @@
+
+
+
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <model name="sand_terrain">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+
+    <plugin
+      filename="leo_attach_terrain_collisions"
+      name="leo_sand_gazebo::AttachTerrainAndCollisionsSystem">
+      <!-- Terrain configuration -->
+      <terrain_link_name>terrain_link</terrain_link_name>
+      <heightmap_uri>model://sand_terrain/materials/textures/heightmap_16bit.tif</heightmap_uri>
+      <heightmap_size>50.0 50.0 1.0</heightmap_size>
+      <heightmap_origin>0 0 0</heightmap_origin>
+      <heightmap_sampling>1</heightmap_sampling>
+
+      <!-- Mesh links configuration -->
+      <mesh_links>
+        <link>leo_rover::base_link</link>
+        <link>leo_rover::rocker_L_link</link>
+        <link>leo_rover::rocker_R_link</link>
+      </mesh_links>
+
+      <!-- Optional: Map specific links to mesh URIs -->
+      <mesh_map>
+        <entry link="leo_rover::base_link" uri="package://leo_description/models/Chassis_outline.stl"/>
+        <entry link="leo_rover::rocker_L_link" uri="package://leo_description/models/Rocker_outline.stl"/>
+        <entry link="leo_rover::rocker_R_link" uri="package://leo_description/models/Rocker_outline.stl"/>
+      </mesh_map>
+
+      <!-- Default mesh scale -->
+      <mesh_scale>1.0 1.0 1.0</mesh_scale>
+
+      <!-- If true, skip mesh attachment (use primitives from URDF/SDF) -->
+      <use_primitives_for_robot>true</use_primitives_for_robot>
+      <initial_attach_delay_steps>400</initial_attach_delay_steps>
+    </plugin>
+
+    <link name="terrain_link">
+      <!-- Visual -->
+      <visual name="terrain_visual">
+        <geometry>
+          <heightmap>
+            <uri>model://sand_terrain/materials/textures/heightmap.png</uri>
+            <size>50 50 1</size>
+            <pos>0 0 0</pos>
+            <texture>
+              <diffuse>model://sand_terrain/materials/textures/sand_albedo.png</diffuse>
+              <normal>model://sand_terrain/materials/textures/sand_normal.png</normal>
+              <size>10</size>
+            </texture>
+            <blend>
+              <min_height>0</min_height>
+              <fade_dist>0</fade_dist>
+            </blend>
+            <use_terrain_paging>false</use_terrain_paging>
+            <sampling>2</sampling>
+          </heightmap>
+        </geometry>
+        <material>
+          <ambient>0.76 0.70 0.50 1.0</ambient>
+          <diffuse>0.76 0.70 0.50 1.0</diffuse>
+          <specular>0.05 0.05 0.05 1.0</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://sand_terrain/materials/textures/sand_albedo.png</albedo_map>
+              <normal_map>model://sand_terrain/materials/textures/sand_normal.png</normal_map>
+              <roughness_map>model://sand_terrain/materials/textures/sand_roughness.png</roughness_map>
+              <roughness>0.95</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+        <cast_shadows>true</cast_shadows>
+      </visual>
+    </link>
+  </model>
+</sdf>

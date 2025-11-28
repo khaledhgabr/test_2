@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="lunar_rock7">
+    <static>False</static>
+    <link name="lunar_rock7_link">
+      <visual name="lunar_rock7_visual">
+        <geometry>
+          <mesh>
+            <uri>meshes/visual/lunar_rock7.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <pbr>
+            <metal>
+              <albedo_map>materials/textures/lunar_rock_19_color.png</albedo_map>
+              <roughness_map>materials/textures/lunar_rock_19_roughness.png</roughness_map>
+              <metalness_map>materials/textures/lunar_rock_19_metalness.png</metalness_map>
+              <normal_map>materials/textures/lunar_rock_19_normal.png</normal_map>
+            </metal>
+          </pbr>
+          <diffuse>1.0 1.0 1.0</diffuse>
+          <specular>0.05 0.05 0.05</specular>
+        </material>
+      </visual>
+      <collision name="lunar_rock7_collision">
+        <geometry>
+          <mesh>
+            <uri>meshes/collision/lunar_rock7.stl</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>2.09223524463476</mu>
+              <mu2>2.09223524463476</mu2>
+            </ode>
+            <bullet>
+              <friction>2.09223524463476</friction>
+              <friction2>2.09223524463476</friction2>
+            </bullet>
+          </friction>
+        </surface>
+      </collision>
+      <inertial>
+        <pose>-0.0017252261447943803 -0.0013141654417510292 -0.0013790080202420129 0.0 0.0 0.0</pose>
+        <mass>0.24527587529944544</mass>
+        <inertia>
+          <ixx>0.00018418081028128506</ixx>
+          <ixy>-1.1762120952423946e-06</ixy>
+          <ixz>1.878810839440702e-05</ixz>
+          <iyy>0.00013150340568406042</iyy>
+          <iyz>-5.5478831032002083e-05</iyz>
+          <izz>0.0002148213410160652</izz>
+        </inertia>
+      </inertial>
+    </link>
+  </model>
+</sdf>
